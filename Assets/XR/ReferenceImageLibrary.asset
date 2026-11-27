@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: ReferenceImageLibrary
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 5273800262671313913
+  m_GuidHigh: 13153015842963808680
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5730714619736439736
+      m_GuidHigh: 8009955917661850556
+    m_SerializedTextureGuid:
+      m_GuidLow: 14552417839512132225
+      m_GuidHigh: 3097993071347272634
+    m_Size: {x: 0.1, y: 0.118589744}
+    m_SpecifySize: 1
+    m_Name: Coffee
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5725022114170419707
+      m_GuidHigh: 4053043780789084550
+    m_SerializedTextureGuid:
+      m_GuidLow: 17060914798554908770
+      m_GuidHigh: 12707910827522060393
+    m_Size: {x: 0.1, y: 0.12124464}
+    m_SpecifySize: 1
+    m_Name: Egg
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5416594417641170708
+      m_GuidHigh: 3084008189439659162
+    m_SerializedTextureGuid:
+      m_GuidLow: 3910429384734923189
+      m_GuidHigh: 5888996989710381819
+    m_Size: {x: 0.1, y: 0.11719078}
+    m_SpecifySize: 1
+    m_Name: Toast
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5299993696516202324
+      m_GuidHigh: 16785188172668569742
+    m_SerializedTextureGuid:
+      m_GuidLow: 13088654185597015341
+      m_GuidHigh: 7725366049982443722
+    m_Size: {x: 0.1, y: 0.118336886}
+    m_SpecifySize: 1
+    m_Name: TeaC
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5518657035926898272
+      m_GuidHigh: 17076832652056247194
+    m_SerializedTextureGuid:
+      m_GuidLow: 2910462748669842816
+      m_GuidHigh: 16098746693039525915
+    m_Size: {x: 0.1, y: 0.12246696}
+    m_SpecifySize: 1
+    m_Name: TriangolToast
+    m_Texture: {fileID: 0}
