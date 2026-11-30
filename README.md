@@ -1,7 +1,6 @@
 Can put together both, DDA before ITD.
 
 *DDA: . Readme
-    • The readme is to contain all documentation and research done.
     • What content you are displaying
     • What is the application catering for
     • Documented Wireframes/game flow
@@ -9,7 +8,13 @@ Can put together both, DDA before ITD.
     • State original artwork/assets done
 
 DEVELOPING DYNAMIC APPLICATIONS (DDA)
-1. ORIGINAL RESEARCH: https://canva.link/96lhy4huzw47dk3
+1. ORIGINAL RESEARCH DOCUMENT: https://canva.link/96lhy4huzw47dk3
+2. DISPLAYED CONTENT: Ya Kun breakfast
+    - https://app.yakun.com/tea-c.html
+    - https://app.yakun.com/coffee-o.html
+    - https://app.yakun.com/soft-boiled-eggs.html
+    - https://app.yakun.com/cheezy-french-toast-with-kaya.html
+    - https://app.yakun.com/kaya-toast-with-butter.html
 
 *ITD: 1 set of Read Me & walkthrough
     • Readme should include detailed instructions (key controls, “game
