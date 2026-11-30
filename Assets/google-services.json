@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "1096581984503",
+    "firebase_url": "https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app",
     "project_id": "itd-dda-pw",
     "storage_bucket": "itd-dda-pw.firebasestorage.app"
   },

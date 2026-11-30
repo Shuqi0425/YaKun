@@ -1,22 +1,22 @@
 {
   "project_info": {
-    "project_number": "916980902356",
-    "firebase_url": "https://dda-20261019-261b7-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "dda-20261019-261b7",
-    "storage_bucket": "dda-20261019-261b7.firebasestorage.app"
+    "project_number": "1096581984503",
+    "firebase_url": "https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "itd-dda-pw",
+    "storage_bucket": "itd-dda-pw.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:916980902356:android:1aa83a339e5aa5a2c70e41",
+        "mobilesdk_app_id": "1:1096581984503:android:783e90dda5e6ee8d98a3f2",
         "android_client_info": {
-          "package_name": "com.dda20261019.v1"
+          "package_name": "com.yakun.ss"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDihRrAf7bmiM8On3-NjDce9fTTQHQ4f8w"
+          "current_key": "AIzaSyCNMUeC6HC8NfgXf1MDFFsq2JMVoG3fCSk"
         }
       ],
       "services": {

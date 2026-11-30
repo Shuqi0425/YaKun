@@ -36,6 +36,7 @@ public class MergeDemo : MonoBehaviour
         foreach (var img in args.added)
         {
             string n = img.referenceImage.name;
+            if (string.IsNullOrEmpty(n)) continue;
             GameObject prefab = n == cardA ? prefabA : n == cardB ? prefabB : null;
             if (prefab == null) continue;
 
@@ -48,6 +49,7 @@ public class MergeDemo : MonoBehaviour
         foreach (var img in args.updated)
         {
             string n = img.referenceImage.name;
+            if (string.IsNullOrEmpty(n)) continue; // image not in our library (e.g. XR Simulation markers)
             if (models.TryGetValue(n, out var m))
                 m.SetActive(!merged && img.trackingState == TrackingState.Tracking);
         }
