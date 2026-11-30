@@ -25,7 +25,7 @@ MonoBehaviour:
       m_GuidHigh: 3097993071347272634
     m_Size: {x: 0.1, y: 0.118589744}
     m_SpecifySize: 1
-    m_Name: Coffee
+    m_Name: coffee
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
       m_GuidLow: 5725022114170419707
@@ -35,7 +35,7 @@ MonoBehaviour:
       m_GuidHigh: 12707910827522060393
     m_Size: {x: 0.1, y: 0.12124464}
     m_SpecifySize: 1
-    m_Name: Egg
+    m_Name: egg
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
       m_GuidLow: 5416594417641170708
@@ -45,7 +45,7 @@ MonoBehaviour:
       m_GuidHigh: 5888996989710381819
     m_Size: {x: 0.1, y: 0.11719078}
     m_SpecifySize: 1
-    m_Name: Toast
+    m_Name: ToastSqu
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
       m_GuidLow: 5299993696516202324
@@ -55,7 +55,7 @@ MonoBehaviour:
       m_GuidHigh: 7725366049982443722
     m_Size: {x: 0.1, y: 0.118336886}
     m_SpecifySize: 1
-    m_Name: TeaC
+    m_Name: tea
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
       m_GuidLow: 5518657035926898272
@@ -65,5 +65,5 @@ MonoBehaviour:
       m_GuidHigh: 16098746693039525915
     m_Size: {x: 0.1, y: 0.12246696}
     m_SpecifySize: 1
-    m_Name: TriangolToast
+    m_Name: ToastTri
     m_Texture: {fileID: 0}
