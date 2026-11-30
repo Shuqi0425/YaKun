@@ -1,8 +1,6 @@
 Can put together both, DDA before ITD.
 
 *DDA: . Readme
-    • What content you are displaying
-    • What is the application catering for
     • Documented Wireframes/game flow
     • State & Attribute all external assets/libraries used
     • State original artwork/assets done
@@ -15,6 +13,8 @@ DEVELOPING DYNAMIC APPLICATIONS (DDA)
     - https://app.yakun.com/soft-boiled-eggs.html
     - https://app.yakun.com/cheezy-french-toast-with-kaya.html
     - https://app.yakun.com/kaya-toast-with-butter.html
+  3. APPLICATION CATERING FOR: Ya Kun customers who are trying to order food (relating back to "Engaging Consumers with a SIngapore Heritage Brand")
+  4. 
 
 *ITD: 1 set of Read Me & walkthrough
     • Readme should include detailed instructions (key controls, “game
@@ -27,7 +27,7 @@ DEVELOPING DYNAMIC APPLICATIONS (DDA)
     your solutions
 
 IMMERSIVE TECHNOLOGY DEVELOPMENT (ITD)
-- 
+1. DETAILED INSTRUCTIONS: 
 
 3D MODELS CREDITS: Done by Shuqi
 
@@ -40,6 +40,6 @@ TEXTURES CREDITS:
     - https://i.pinimg.com/1200x/91/fe/d7/91fed7e5a1ce1c22b8b2ca2fb3048bf6.jpg
     - https://chatgpt.com/share/6afeb5ce-f590-83ec-bfbc-53694ae37258
     
-PROMOTIONAL CREDITS:
+OTHER CREDITS:
     - https://upload.wikimedia.org/wikipedia/en/5/5f/YaKunLogo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original
     - https://www.facebook.com/kaffeandtoast/posts/if-breakfast-had-a-colour-palette-this-would-be-it-teh-tarik-in-warm-amber-soft/1584211367038351/
