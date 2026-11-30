@@ -23,7 +23,7 @@ public class MyDatabase : MonoBehaviour
         }
 
         databaseReference = FirebaseDatabase
-            .GetInstance("https://dda-20261019-261b7-default-rtdb.asia-southeast1.firebasedatabase.app")
+            .GetInstance("https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app/")
             .RootReference.Child("users").Child(uid);
 
         databaseReference.ValueChanged += HandleValueChanged;
