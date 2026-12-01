@@ -4,14 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Ya Kun Kaya Toast</title>
+
     <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            background-color: #faf7f2;
+            color: #2b1d14;
+        }
+
         /* Keep the header logo compact */
         .logo {
             width: 50px;
             height: 50px;
             object-fit: contain;
             vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        h2 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+        }
+
+        /* Responsive grid for menu cards */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        /* Individual menu card */
+        .menu-card {
+            background-color: #ffffff;
+            border: 1px solid #e5ddd2;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
         }
 
         /* Make all food menu pictures the exact same size */
@@ -20,10 +52,16 @@
             height: 150px;
             object-fit: cover;
             border-radius: 8px;
-            vertical-align: middle;
-            margin-right: 12px;
+            display: block;
+            margin: 0 auto 12px;
+        }
+
+        .menu-title {
+            margin: 0;
+            font-size: 1rem;
         }
     </style>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
@@ -42,21 +80,45 @@
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
     </script>
+
 </head>
 
 <body>
-    <!-- this is the page header, located at the top of every page -->
-    <h1><img class="logo" src="YaKunPics/YaKunLogo.png" alt="Ya Kun Logo"> Ya Kun Kaya Toast</h1>
+    <!-- page header -->
+    <h1><img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast</h1>
 
-    <!-- this is navigation menu, linking to the other pages of the website -->
+    <!-- food menu -->
     <h2>FOOD MENU</h2>
-    <h4><img class="menu-img" src="YaKunPics/toastsquare.jpg" alt="Kaya Butter Toast">Kaya Butter Toast</h4>
-    <h4><img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">Cheesy Toast</h4>
-    <h4><img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">Soft Boiled Eggs</h4>
-    <h4><img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">Coffee O</h4>
-    <h4><img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">Tea C</h4>
-    <h4><img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">Set A</h4>
-    <h4><img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">Set E</h4>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">
+            <h4 class="menu-title">Kaya Butter Toast</h4>
+        </div>
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">
+            <h4 class="menu-title">Cheesy Toast</h4>
+        </div>
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">
+            <h4 class="menu-title">Soft Boiled Eggs</h4>
+        </div>
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">
+            <h4 class="menu-title">Coffee O</h4>
+        </div>
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">
+            <h4 class="menu-title">Tea C</h4>
+        </div>
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">
+            <h4 class="menu-title">Set A</h4>
+        </div>
+        <div class="menu-card">
+            <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">
+            <h4 class="menu-title">Set E</h4>
+        </div>
+    </div>
 </body>
 
 </html>
