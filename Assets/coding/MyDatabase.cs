@@ -1,156 +1,176 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using Firebase;
+using Firebase.Auth;
 using Firebase.Database;
 using Firebase.Extensions;
 using UnityEngine;
+using UnityEngine.Events;
 
+// Ya Kun AR - saves each account's progress and coupon status
+// AuthManager calls: SetUser(uid) -> CreatePlayer() (sign up) / ReadPlayer() (sign in), ClearUser() (sign out)
+// Game calls:        SaveProgress(n) after each order, ClaimCoupon() at the end
 public class MyDatabase : MonoBehaviour
 {
+    const string DbUrl = "https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app/";
+    public const int TotalOrders = 5;
 
-    DatabaseReference databaseReference;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    }
+    [Header("Events - hook your UI here")]
+    public UnityEvent onPlayerLoaded;          // data ready after sign up / sign in
+    public UnityEvent onCouponGiven;           // coupon given for the first time
+    public UnityEvent onCouponAlreadyClaimed;  // this account already got a coupon before
+    public UnityEvent<string> onError;         // user-friendly error message
+
+    public PlayerData Current { get; private set; }
+
+    DatabaseReference userRef;
+
+    // ---------------- account ----------------
 
     public void SetUser(string uid)
     {
-        if (databaseReference != null)
-        {
-            databaseReference.ValueChanged -= HandleValueChanged;
-        }
+        if (userRef != null) userRef.ValueChanged -= HandleValueChanged;
 
-        databaseReference = FirebaseDatabase
-            .GetInstance("https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app/")
-            .RootReference.Child("users").Child(uid);
-
-        databaseReference.ValueChanged += HandleValueChanged;
+        userRef = FirebaseDatabase.GetInstance(DbUrl).RootReference.Child("users").Child(uid);
+        userRef.ValueChanged += HandleValueChanged;   // real-time updates
         Debug.Log("Now using player: " + uid);
-
-    ///CreatePlayer();
-    ///UpdatePlayer();
-    ///ReadPlayer();
-}
+    }
 
     public void ClearUser()
     {
-        if (databaseReference != null)
-        {
-            databaseReference.ValueChanged -= HandleValueChanged;
-            databaseReference = null;
-        }
+        if (userRef != null) userRef.ValueChanged -= HandleValueChanged;
+        userRef = null;
+        Current = null;
         Debug.Log("Database user cleared.");
     }
 
     void OnDestroy()
     {
-        if (databaseReference != null)
-        databaseReference.ValueChanged -= HandleValueChanged;
+        if (userRef != null) userRef.ValueChanged -= HandleValueChanged;
     }
+
+    // After sign up: create a new save
     public void CreatePlayer()
     {
-        PlayerData player = new PlayerData(
-            new PlayerInfo("Steven", "cat", 19, "male"),
-            new PlayerStatus(100, 100, 100, 60),
-            new PlayerWear("black", "hat", "T-shirt", "jeans", "boots", true),
-            new PlayerObjects(
-            new List<string> { "axe", "boat", "knife", "scissors", "stone", "torch", "wood" },
-            new List<string> { "box", "beef", "bread", "hoe" }
-            )
-        );
+        if (!CheckUser()) return;
 
-        string json = JsonUtility.ToJson(player);
-        databaseReference.SetRawJsonValueAsync(json).ContinueWithOnMainThread(task =>
+        var authUser = FirebaseAuth.DefaultInstance.CurrentUser;
+        Current = new PlayerData(authUser != null ? authUser.Email : "");
+
+        userRef.SetRawJsonValueAsync(JsonUtility.ToJson(Current)).ContinueWithOnMainThread(task =>
         {
-            if (task.IsFaulted)
+            if (task.IsFaulted || task.IsCanceled)
             {
-                Debug.LogError("Failed to write player data: " + task.Exception);
+                Fail("Could not create your profile. Please check your internet connection.", task.Exception);
+                return;
             }
-            else if (task.IsCompleted)
-            {
-                Debug.Log("Player data written to Firebase Realtime Database.");
-            }
+            Debug.Log("New player created: " + Current.email);
+            onPlayerLoaded?.Invoke();
         });
     }
 
+    // After sign in: load the save (creates one if it doesn't exist)
     public void ReadPlayer()
     {
-        databaseReference.GetValueAsync().ContinueWithOnMainThread(task =>
-    {
-        if (task.IsFaulted)
+        if (!CheckUser()) return;
+
+        userRef.GetValueAsync().ContinueWithOnMainThread(task =>
         {
-            // Handle the error...
-            Debug.Log("some error");
-        }
-        else if (task.IsCompleted)
-        {
-            DataSnapshot snapshot = task.Result;
-            if (!snapshot.Exists)
+            if (task.IsFaulted || task.IsCanceled)
             {
-                Debug.Log("Data does not exist.");
+                Fail("Could not load your progress. Please try again.", task.Exception);
+                return;
+            }
+            if (!task.Result.Exists)
+            {
+                CreatePlayer();
                 return;
             }
 
-            PlayerData p = JsonUtility.FromJson<PlayerData>(snapshot.GetRawJsonValue());
-            {
-                Debug.Log("Name: " + p.info.name + "  Health: " + p.status.Health);
-            }
-            // Do something with snapshot...
+            Current = JsonUtility.FromJson<PlayerData>(task.Result.GetRawJsonValue());
+            Debug.Log($"Loaded {Current.email}: progress {Current.progress}/{TotalOrders}, coupon claimed: {Current.couponClaimed}");
+            onPlayerLoaded?.Invoke();
+        });
+    }
+
+    // ---------------- game ----------------
+
+    // Call after each completed order, e.g. SaveProgress(3)
+    public void SaveProgress(int ordersCompleted)
+    {
+        if (!CheckUser() || Current == null) return;
+
+        Current.progress = Mathf.Clamp(ordersCompleted, 0, TotalOrders);
+        var updates = new Dictionary<string, object> { ["progress"] = Current.progress };
+
+        userRef.UpdateChildrenAsync(updates).ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted || task.IsCanceled)
+                Fail("Your progress could not be saved. Please check your connection.", task.Exception);
+            else
+                Debug.Log($"Progress saved: {Current.progress}/{TotalOrders}");
+        });
+    }
+
+    // Call when all orders are done. Each account can only get one coupon.
+    public void ClaimCoupon()
+    {
+        if (!CheckUser() || Current == null) return;
+
+        if (Current.couponClaimed)
+        {
+            onCouponAlreadyClaimed?.Invoke();
+            return;
         }
-    });
-    }
-
-    public void UpdatePlayer()
-    {
-        Dictionary<string, object> updates = new Dictionary<string, object>();
-        updates["info/favoriteThing"] = "dog";
-        updates["status/Health"] = 50;
-
-        databaseReference.UpdateChildrenAsync(updates).ContinueWithOnMainThread(task =>
+        if (Current.progress < TotalOrders)
         {
-            if (task.IsFaulted)
+            onError?.Invoke($"Complete all {TotalOrders} orders to unlock your coupon!");
+            return;
+        }
+
+        var updates = new Dictionary<string, object> { ["couponClaimed"] = true };
+        userRef.UpdateChildrenAsync(updates).ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted || task.IsCanceled)
             {
-                Debug.LogError("Failed to write player data: " + task.Exception);
+                Fail("Could not give your coupon. Please try again.", task.Exception);
+                return;
             }
-            else if (task.IsCompleted)
-            {
-                Debug.Log("Player data updated in Firebase Realtime Database.");
-            }
+            Current.couponClaimed = true;
+            Debug.Log("Coupon given.");
+            onCouponGiven?.Invoke();
         });
     }
 
-    public void DeletePlayer()
-    {
-        databaseReference.RemoveValueAsync().ContinueWithOnMainThread(task =>
-        {
-            if (task.IsFaulted)
-            {
-                Debug.LogError("Failed to write player data: " + task.Exception);
-            }
-            else if (task.IsCompleted)
-            {
-                Debug.Log("Player data deleted from Firebase Realtime Database.");
-            }
-        });
-    }
+    // For testing / re-recording the demo: progress back to 0 (coupon status kept)
+    public void ResetProgress() => SaveProgress(0);
 
-    public void HandleValueChanged(object sender, ValueChangedEventArgs args)
+    // ---------------- real-time listener ----------------
+
+    // Fires whenever users/{uid} changes, including edits made in the Firebase console
+    void HandleValueChanged(object sender, ValueChangedEventArgs args)
     {
         if (args.DatabaseError != null)
         {
             Debug.LogError("Database error: " + args.DatabaseError.Message);
             return;
         }
-        if (!args.Snapshot.Exists)
-        {
-            Debug.Log("Data deleted: " + args.Snapshot.GetRawJsonValue());
-            return;
-        }
-        else
-        {
-            Debug.Log("Data change.");
-        }
+        if (!args.Snapshot.Exists) return;
+
+        Current = JsonUtility.FromJson<PlayerData>(args.Snapshot.GetRawJsonValue());
+    }
+
+    // ---------------- helpers ----------------
+
+    bool CheckUser()
+    {
+        if (userRef != null) return true;
+        Fail("Please sign in first.", null);
+        return false;
+    }
+
+    void Fail(string message, Exception e)
+    {
+        Debug.LogError(message + (e != null ? "\n" + e : ""));
+        onError?.Invoke(message);
     }
 }

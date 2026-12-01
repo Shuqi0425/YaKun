@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: 7935954e281cfa944b3604bda8a05421
+=======
+guid: c5bcb60a1657faa418b056a6ff2a7e47
+>>>>>>> 3b69134b852d1cf59fe53d69ca0fd96bdc5c3eb1
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -106,6 +110,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+<<<<<<< HEAD
   - serializedVersion: 4
     buildTarget: iOS
     maxTextureSize: 2048
@@ -119,6 +124,8 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+=======
+>>>>>>> 3b69134b852d1cf59fe53d69ca0fd96bdc5c3eb1
   spriteSheet:
     serializedVersion: 2
     sprites: []
