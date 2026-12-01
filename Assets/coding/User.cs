@@ -1,105 +1,26 @@
-using UnityEngine;
-using System.Collections.Generic;
+using System;
 
-[System.Serializable]
+// Saved in Firebase Realtime Database at users/{uid}
+// (email + password themselves are handled by Firebase Authentication, NOT stored here)
+//
+// users/{uid}
+//   email:         "alex@gmail.com"
+//   progress:      2        // orders completed so far (0 - 5)
+//   couponClaimed: false    // has this account received its coupon?
+
+[Serializable]
 public class PlayerData
-    {
-    public PlayerInfo info;
-    public PlayerStatus status;
-    public PlayerWear wear;
-    public PlayerObjects objects;
+{
+    public string email;
+    public int progress;
+    public bool couponClaimed;
 
     public PlayerData() { }
 
-    public PlayerData(PlayerInfo info, PlayerStatus status, PlayerWear wear, PlayerObjects objects)
+    public PlayerData(string email)
     {
-        this.info = info;
-        this.status = status;
-        this.wear = wear;
-        this.objects = objects;
-    }
-
-    public void DisplayUserInfo()
-    {
-        ;
-    }
-}
-
-// "info"
-[System.Serializable]
-public class PlayerInfo
-{
-    public string name;
-    public string favoriteThing;
-    public int age;
-    public string gender;
-
-    public PlayerInfo() { }
-
-    public PlayerInfo(string name, string favoriteThing, int age, string gender)
-    {
-        this.name = name;
-        this.favoriteThing = favoriteThing;
-        this.age = age;
-        this.gender = gender;
-    }
-}
-
-//status
-[System.Serializable]
-public class PlayerStatus
-{
-    public int Health;
-    public int Stamina;
-    public int Hunger;
-    public int Thirst;
-
-    public PlayerStatus() { }
-    public PlayerStatus(int health, int stamina, int hunger, int thirst)
-    {
-        this.Health = health;
-        this.Stamina = stamina;
-        this.Hunger = hunger;
-        this.Thirst = thirst;
-    }
-}
-
-//wear
-[System.Serializable]
-public class PlayerWear
-{
-    public string hairColor;
-    public string head;
-    public string body;
-    public string legs;
-    public string feet;
-    public bool defence;   
-
-    public PlayerWear() { }
-
-    public PlayerWear(string hairColor, string head, string body, string legs, string feet, bool defence)
-    {
-        this.hairColor = hairColor;
-        this.head = head;
-        this.body = body;
-        this.legs = legs;
-        this.feet = feet;
-        this.defence = defence;
-    }
-}
-
-//objects
-[System.Serializable]
-public class PlayerObjects
-{
-    public List<string> quickBar = new List<string>();
-    public List<string> bag = new List<string>();
-
-    public PlayerObjects() { }
-
-    public PlayerObjects(List<string> quickBar, List<string> bag)
-    {
-        this.quickBar = quickBar;
-        this.bag = bag;
+        this.email = email;
+        progress = 0;
+        couponClaimed = false;
     }
 }
