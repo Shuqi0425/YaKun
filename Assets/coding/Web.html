@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <title>Ya Kun Kaya Toast</title>
 
     <style>
@@ -22,6 +22,64 @@
             object-fit: contain;
             vertical-align: middle;
             margin-right: 10px;
+        }
+
+        /* Auth panel styling */
+        .auth-box {
+            background-color: #ffffff;
+            border: 1px solid #e5ddd2;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            max-width: 520px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .auth-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .auth-fields input {
+            flex: 1 1 180px;
+            padding: 8px 10px;
+            border: 1px solid #cbbca8;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .auth-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .auth-actions button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            background-color: #2b1d14;
+            color: #ffffff;
+        }
+
+        .auth-actions button.secondary {
+            background-color: #7a5c43;
+        }
+
+        .auth-actions button.outline {
+            background-color: transparent;
+            color: #2b1d14;
+            border: 1px solid #2b1d14;
+        }
+
+        .auth-status {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #5c4332;
         }
 
         h2 {
@@ -61,11 +119,85 @@
             font-size: 1rem;
         }
     </style>
+</head>
+
+<body>
+    <!-- page header -->
+    <h1><img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast</h1>
+
+    <!-- authentication panel -->
+    <section class="auth-box" aria-label="Account Authentication">
+        <div id="auth-form-container">
+            <div class="auth-fields">
+                <input type="email" id="auth-email" placeholder="Email address" autocomplete="email" required>
+                <input type="password" id="auth-password" placeholder="Password (6+ chars)" autocomplete="current-password" required>
+            </div>
+            <div class="auth-actions">
+                <button type="button" id="btn-signin">Sign In</button>
+                <button type="button" id="btn-signup" class="secondary">Sign Up</button>
+            </div>
+        </div>
+
+        <div id="user-session-container" style="display: none;">
+            <p id="user-greeting" style="margin: 0 0 10px;"></p>
+            <button type="button" id="btn-signout" class="outline">Sign Out</button>
+        </div>
+
+        <p id="auth-message" class="auth-status">Checking sign-in status...</p>
+    </section>
+
+    <!-- food menu -->
+    <section id="menu-section">
+        <h2>FOOD MENU</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">
+                <h4 class="menu-title">Kaya Butter Toast</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">
+                <h4 class="menu-title">Cheesy Toast</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">
+                <h4 class="menu-title">Soft Boiled Eggs</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">
+                <h4 class="menu-title">Coffee O</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">
+                <h4 class="menu-title">Tea C</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">
+                <h4 class="menu-title">Set A</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">
+                <h4 class="menu-title">Set E</h4>
+            </div>
+        </div>
+    </section>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import {
+            getDatabase,
+            ref,
+            update
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
+        // 1. Config (swap with your Unity Firebase project's config if sharing the same DB)
         const firebaseConfig = {
             apiKey: "AIzaSyA7_eDgBVwE8qic3E142JYWnwqiFTHRFVw",
             authDomain: "itd-dda-pw.firebaseapp.com",
@@ -77,48 +209,113 @@
             measurementId: "G-D22ER37DY0"
         };
 
+        // 2. Initialize Firebase services once
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        const emailInput = document.getElementById("auth-email");
+        const passwordInput = document.getElementById("auth-password");
+        const btnSignIn = document.getElementById("btn-signin");
+        const btnSignUp = document.getElementById("btn-signup");
+        const btnSignOut = document.getElementById("btn-signout");
+        const authFormContainer = document.getElementById("auth-form-container");
+        const userSessionContainer = document.getElementById("user-session-container");
+        const userGreeting = document.getElementById("user-greeting");
+        const authMessage = document.getElementById("auth-message");
+
+        function setLoading(isLoading) {
+            btnSignIn.disabled = isLoading;
+            btnSignUp.disabled = isLoading;
+            btnSignOut.disabled = isLoading;
+        }
+
+        function formatAuthError(error) {
+            switch (error.code) {
+                case "auth/invalid-email":
+                    return "Please enter a valid email address.";
+                case "auth/weak-password":
+                    return "Password must be at least 6 characters.";
+                case "auth/email-already-in-use":
+                    return "An account with that email already exists. Try signing in instead.";
+                case "auth/invalid-credential":
+                case "auth/user-not-found":
+                case "auth/wrong-password":
+                    return "Incorrect email or password.";
+                default:
+                    return error.message || "Authentication error occurred.";
+            }
+        }
+
+        btnSignUp.addEventListener("click", async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            authMessage.textContent = "";
+            setLoading(true);
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                passwordInput.value = "";
+            } catch (error) {
+                authMessage.textContent = formatAuthError(error);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        btnSignIn.addEventListener("click", async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            authMessage.textContent = "";
+            setLoading(true);
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                passwordInput.value = "";
+            } catch (error) {
+                authMessage.textContent = formatAuthError(error);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        btnSignOut.addEventListener("click", async () => {
+            setLoading(true);
+            try {
+                await signOut(auth);
+            } catch (error) {
+                authMessage.textContent = formatAuthError(error);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // 3. Auth state listener + Realtime Database write
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                authFormContainer.style.display = "none";
+                userSessionContainer.style.display = "block";
+                userGreeting.textContent = `Signed in as ${user.email}`;
+                authMessage.textContent = `UID: ${user.uid} — saving to Realtime Database...`;
+
+                try {
+                    await update(ref(db, `users/${user.uid}`), {
+                        email: user.email,
+                        lastWebLogin: new Date().toISOString()
+                    });
+                    authMessage.textContent = `UID: ${user.uid} — synced to Realtime Database.`;
+                    console.log("Saved to Realtime Database:", user.uid);
+                } catch (err) {
+                    authMessage.textContent = `Database write error: ${err.code || err.message}`;
+                    console.error("Database write failed:", err);
+                }
+            } else {
+                authFormContainer.style.display = "block";
+                userSessionContainer.style.display = "none";
+                userGreeting.textContent = "";
+                authMessage.textContent = "Sign in or create an account.";
+            }
+        });
     </script>
-
-</head>
-
-<body>
-    <!-- page header -->
-    <h1><img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast</h1>
-
-    <!-- food menu -->
-    <h2>FOOD MENU</h2>
-    <div class="menu-grid">
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">
-            <h4 class="menu-title">Kaya Butter Toast</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">
-            <h4 class="menu-title">Cheesy Toast</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">
-            <h4 class="menu-title">Soft Boiled Eggs</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">
-            <h4 class="menu-title">Coffee O</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">
-            <h4 class="menu-title">Tea C</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">
-            <h4 class="menu-title">Set A</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">
-            <h4 class="menu-title">Set E</h4>
-        </div>
-    </div>
 </body>
 
 </html>
