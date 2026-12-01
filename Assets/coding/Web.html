@@ -24,46 +24,39 @@
             margin-right: 12px;
         }
     </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA7_eDgBVwE8qic3E142JYWnwqiFTHRFVw",
+            authDomain: "itd-dda-pw.firebaseapp.com",
+            databaseURL: "https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "itd-dda-pw",
+            storageBucket: "itd-dda-pw.firebasestorage.app",
+            messagingSenderId: "1096581984503",
+            appId: "1:1096581984503:web:711f1872b625fe2598a3f2",
+            measurementId: "G-D22ER37DY0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
 </head>
-
-<script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
-
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    const firebaseConfig = {
-        apiKey: "AIzaSyA7_eDgBVwE8qic3E142JYWnwqiFTHRFVw",
-        authDomain: "itd-dda-pw.firebaseapp.com",
-        databaseURL: "https://itd-dda-pw-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "itd-dda-pw",
-        storageBucket: "itd-dda-pw.firebasestorage.app",
-        messagingSenderId: "1096581984503",
-        appId: "1:1096581984503:web:711f1872b625fe2598a3f2",
-        measurementId: "G-D22ER37DY0"
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-</script>
 
 <body>
     <!-- this is the page header, located at the top of every page -->
-     <h1><img src="YaKunPics/YaKunLogo.png" alt="Ya Kun Logo"> Ya Kun Kaya Toast</h1>
-     
+    <h1><img class="logo" src="YaKunPics/YaKunLogo.png" alt="Ya Kun Logo"> Ya Kun Kaya Toast</h1>
+
     <!-- this is navigation menu, linking to the other pages of the website -->
     <h2>FOOD MENU</h2>
-    <h4><img src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">Kaya Butter Toast</h4>
-    <h4><img src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">Cheesy Toast</h4>
-    <h4><img src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">Soft Boiled Eggs</h4>
-    <h4><img src="YaKunPics/coffee.jpg" alt="Coffee O">Coffee O</h4>
-    <h4><img src="YaKunPics/tea.jpg" alt="Tea C">Tea C</h4>
-    <h4><img src="YaKunPics/setA.jpg" alt="Set A">Set A</h4>
-    <h4><img src="YaKunPics/setE.jpg" alt="Set E">Set E</h4>
-
+    <h4><img class="menu-img" src="YaKunPics/toastsquare.jpg" alt="Kaya Butter Toast">Kaya Butter Toast</h4>
+    <h4><img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">Cheesy Toast</h4>
+    <h4><img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">Soft Boiled Eggs</h4>
+    <h4><img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">Coffee O</h4>
+    <h4><img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">Tea C</h4>
+    <h4><img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">Set A</h4>
+    <h4><img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">Set E</h4>
 </body>
+
 </html>
