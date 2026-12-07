@@ -22,6 +22,7 @@ public class AuthManager : MonoBehaviour
 
     public void SignUp()
     {
+        Debug.Log("[Auth] SignUp button clicked");
         if (!CanSend()) return;
 
         string email = EmailInput.text.Trim();
@@ -50,6 +51,7 @@ public class AuthManager : MonoBehaviour
 
     public void SignIn()
     {
+        Debug.Log("[Auth] SignIn button clicked");
         if (!CanSend()) return;
 
         string email = EmailInput.text.Trim();
@@ -78,6 +80,7 @@ public class AuthManager : MonoBehaviour
 
     public void SignOut()
     {
+        Debug.Log("[Auth] SignOut button clicked");
         if (!firebaseReady) return;
 
         auth.SignOut();
@@ -131,6 +134,10 @@ public class AuthManager : MonoBehaviour
                         case AuthError.NetworkRequestFailed:  return "No internet connection. Please check your network.";
                         case AuthError.TooManyRequests:       return "Too many attempts. Please wait and try again.";
                     }
+                    // With Firebase "email enumeration protection" on, a wrong email/password
+                    // comes back as a generic "internal error"
+                    if (fe.Message.ToLower().Contains("internal error"))
+                        return "Email or password is incorrect, or this account doesn't exist yet. Try Sign Up.";
                 }
             }
         }
@@ -139,6 +146,7 @@ public class AuthManager : MonoBehaviour
 
     void Show(string message)
     {
+        if (!string.IsNullOrEmpty(message)) Debug.Log("[Auth] " + message);
         if (statusText) statusText.text = message;
     }
 
