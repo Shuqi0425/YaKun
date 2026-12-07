@@ -1,49 +1,47 @@
+using System;
 using Firebase;
-using Firebase.Auth;    //import sdk
-using Firebase.Database;
+using Firebase.Auth;
 using Firebase.Extensions;
 using TMPro;
 using UnityEngine;
 
-
 public class AuthManager : MonoBehaviour
 {
-    Firebase.Auth.FirebaseAuth auth;
+    FirebaseAuth auth;
     public TMP_InputField EmailInput;
     public TMP_InputField PasswordInput;
     public MyDatabase myDatabase;
-    public FirebaseApp app;
+
+    [Tooltip("Text on the login screen that shows status / error messages (optional)")]
+    public TMP_Text statusText;
+
     bool firebaseReady = false;
+    bool busy = false;
+
+    // ---------------- buttons ----------------
 
     public void SignUp()
     {
+        if (!CanSend()) return;
 
-        if(!firebaseReady)
-        {
-            Debug.LogError("Firebase is not ready yet. Please wait for initialization.");
-            return;
-        }
-
-        Debug.Log("SignUp clicked: " + EmailInput.text);
-
-        string email = EmailInput.text;
+        string email = EmailInput.text.Trim();
         string password = PasswordInput.text;
+        busy = true;
+        Show("Creating account...");
+
         auth.CreateUserWithEmailAndPasswordAsync(email, password).ContinueWithOnMainThread(task =>
         {
-            if (task.IsCanceled)
+            busy = false;
+            if (task.IsCanceled || task.IsFaulted)
             {
-                Debug.LogError("CreateUserWithEmailAndPasswordAsync was canceled.");
+                Show(FriendlyError(task.Exception));
+                Debug.LogError("Sign up failed: " + task.Exception);
                 return;
             }
-            if (task.IsFaulted)
-            {
-                Debug.LogError("CreateUserWithEmailAndPasswordAsync encountered an error: " + task.Exception);
-                return;
-            }
-            // Firebase user has been created.
-            Firebase.Auth.FirebaseUser newUser = task.Result.User;
-            Debug.LogFormat("Firebase user created successfully: {0} ({1})",
-                newUser.Email, newUser.UserId);
+
+            FirebaseUser newUser = task.Result.User;
+            Debug.LogFormat("Firebase user created successfully: {0} ({1})", newUser.Email, newUser.UserId);
+            Show("Account created!");
 
             myDatabase.SetUser(newUser.UserId);
             myDatabase.CreatePlayer();
@@ -52,66 +50,123 @@ public class AuthManager : MonoBehaviour
 
     public void SignIn()
     {
-        if (!firebaseReady)
-        {
-            Debug.LogError("Firebase is not ready yet. Please wait for initialization.");
-            return;
-        }
+        if (!CanSend()) return;
 
-        string email = EmailInput.text;
+        string email = EmailInput.text.Trim();
         string password = PasswordInput.text;
+        busy = true;
+        Show("Signing in...");
 
         auth.SignInWithEmailAndPasswordAsync(email, password).ContinueWithOnMainThread(task =>
         {
+            busy = false;
             if (task.IsCanceled || task.IsFaulted)
             {
+                Show(FriendlyError(task.Exception));
                 Debug.LogError("Sign in failed: " + task.Exception);
                 return;
             }
 
-            Firebase.Auth.FirebaseUser user = task.Result.User;
+            FirebaseUser user = task.Result.User;
             Debug.LogFormat("Signed in: {0} ({1})", user.Email, user.UserId);
+            Show("Signed in!");
 
             myDatabase.SetUser(user.UserId);
             myDatabase.ReadPlayer();
         });
     }
 
-
     public void SignOut()
     {
         if (!firebaseReady) return;
 
-        auth.SignOut();                 
-
-        EmailInput.text = "";           
+        auth.SignOut();
+        EmailInput.text = "";
         PasswordInput.text = "";
-
         myDatabase.ClearUser();
-
+        Show("Signed out.");
         Debug.Log("Signed out.");
     }
 
-    void InitializeFirebase()
+    // ---------------- checks & messages ----------------
+
+    bool CanSend()
     {
-        auth = FirebaseAuth.DefaultInstance;
-        firebaseReady = true;
-        Debug.Log("Firebase is ready.");
+        if (!firebaseReady)
+        {
+            Show("Still connecting to the server... please wait a moment.");
+            return false;
+        }
+        if (busy) return false;   // ignore double taps while waiting
+
+        if (string.IsNullOrWhiteSpace(EmailInput.text))
+        {
+            Show("Please enter your email.");
+            return false;
+        }
+        if (PasswordInput.text.Length < 6)
+        {
+            Show("Password must be at least 6 characters.");
+            return false;
+        }
+        return true;
     }
+
+    string FriendlyError(AggregateException e)
+    {
+        if (e != null)
+        {
+            foreach (var inner in e.Flatten().InnerExceptions)
+            {
+                if (inner is FirebaseException fe)
+                {
+                    switch ((AuthError)fe.ErrorCode)
+                    {
+                        case AuthError.InvalidEmail:          return "That email address is not valid.";
+                        case AuthError.EmailAlreadyInUse:     return "This email is already registered. Try Sign In.";
+                        case AuthError.WeakPassword:          return "Password is too weak (at least 6 characters).";
+                        case AuthError.WrongPassword:         return "Wrong password. Please try again.";
+                        case AuthError.UserNotFound:          return "No account with this email. Try Sign Up.";
+                        case AuthError.InvalidCredential:     return "Email or password is incorrect.";
+                        case AuthError.NetworkRequestFailed:  return "No internet connection. Please check your network.";
+                        case AuthError.TooManyRequests:       return "Too many attempts. Please wait and try again.";
+                    }
+                }
+            }
+        }
+        return "Something went wrong. Please try again.";
+    }
+
+    void Show(string message)
+    {
+        if (statusText) statusText.text = message;
+    }
+
+    // ---------------- Firebase setup ----------------
 
     void Awake()
     {
+        Show("Connecting...");
         FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
         {
-            var dependencyStatus = task.Result;
-            if (dependencyStatus == DependencyStatus.Available)
+            if (task.IsFaulted || task.IsCanceled)
             {
-                app = FirebaseApp.DefaultInstance;
-                InitializeFirebase();
+                Show("Could not start Firebase on this device.");
+                Debug.LogError("Firebase init failed: " + task.Exception);
+                return;
+            }
+
+            if (task.Result == DependencyStatus.Available)
+            {
+                auth = FirebaseAuth.DefaultInstance;
+                firebaseReady = true;
+                Show("");
+                Debug.Log("Firebase is ready.");
             }
             else
             {
-                Debug.LogError("Could not resolve all Firebase dependencies: " + dependencyStatus);
+                Show("Firebase not available on this device: " + task.Result);
+                Debug.LogError("Could not resolve all Firebase dependencies: " + task.Result);
             }
         });
     }
@@ -120,5 +175,4 @@ public class AuthManager : MonoBehaviour
     {
         auth = null;
     }
-
 }
