@@ -2639,7 +2639,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -637.38806}
+  m_AnchoredPosition: {x: 0, y: -675}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &491535132
@@ -4722,10 +4722,10 @@ MonoBehaviour:
   couponText: {fileID: 1101810130}
   errorText: {fileID: 250306225}
   sfx: {fileID: 0}
-  appearClip: {fileID: 0}
-  mergeClip: {fileID: 0}
-  serveClip: {fileID: 0}
-  wrongClip: {fileID: 0}
+  appearClip: {fileID: 8300000, guid: c795a44a8f0a1da48ba9e1adcc7c73cf, type: 3}
+  mergeClip: {fileID: 8300000, guid: 04a85b6c1051a5440849fd53b1cb1c6a, type: 3}
+  serveClip: {fileID: 8300000, guid: 7327fbb7c13f7bc469e545772a78106b, type: 3}
+  wrongClip: {fileID: 8300000, guid: eb6687e374383a34480c9d2c77414d03, type: 3}
   winClip: {fileID: 0}
   orders:
   - orderName: Kaya Toast Set A
@@ -6500,7 +6500,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 142.41211}
+  m_AnchoredPosition: {x: 0, y: 20}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1043135695
@@ -9167,7 +9167,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -457.7942}
+  m_AnchoredPosition: {x: 0, y: -519.7942}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1433994270
@@ -10186,7 +10186,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -282.9331}
+  m_AnchoredPosition: {x: 0, y: -367}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1621426499
@@ -10317,7 +10317,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 621}
+  m_AnchoredPosition: {x: 0, y: 499}
   m_SizeDelta: {x: 137, y: 165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1670128606
@@ -11435,7 +11435,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -51.367676}
+  m_AnchoredPosition: {x: 0, y: -138.36768}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1948828296

@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
     [Header("Error message (always on top)")]
     [SerializeField] TMP_Text errorText;
 
-    [Header("Sounds (optional)")]
+    [Header("Sounds")]
     [SerializeField] AudioSource sfx;
     [SerializeField] AudioClip appearClip;
     [SerializeField] AudioClip mergeClip;
@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] AudioClip wrongClip;
     [SerializeField] AudioClip winClip;
 
-    [Header("Orders - keep 5 (same as MyDatabase.TotalOrders)")]
+    [Header("Orders")]
     [SerializeField] List<Recipe> orders = new List<Recipe>
     {
         new Recipe { orderName = "Kaya Toast Set A", cards = new List<string> { "ToastSqu", "egg", "coffee" } },
@@ -227,7 +227,7 @@ public class GameManager : MonoBehaviour
 
     void OnCouponGiven()
     {
-        couponText.text = "You earned a Ya Kun coupon!\n10% OFF your next Kaya Toast Set\n(Show this screen at the counter)";
+        couponText.text = "You earned a Ya Kun coupon!\n10% OFF your next Kaya Toast Set\nCollect the coupon with this website: https://itd-dda-pw.web.app/";
     }
 
     void OnCouponAlreadyClaimed()
