@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Ya Kun Kaya Toast</title>
 
     <style>
@@ -15,7 +14,6 @@
             color: #2b1d14;
         }
 
-        /* Keep the header logo compact */
         .logo {
             width: 50px;
             height: 50px;
@@ -24,15 +22,82 @@
             margin-right: 10px;
         }
 
+        /* Top row: Auth box on left, Coupon side panel on right after login */
+        .top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
         /* Auth panel styling */
         .auth-box {
             background-color: #ffffff;
             border: 1px solid #e5ddd2;
             border-radius: 12px;
             padding: 16px;
-            margin-bottom: 24px;
+            flex: 1 1 360px;
             max-width: 520px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Side Coupon Status panel (visible after login) */
+        .coupon-side-box {
+            background-color: #ffffff;
+            border: 2px solid #cbbca8;
+            border-radius: 12px;
+            padding: 16px 20px;
+            flex: 1 1 280px;
+            max-width: 420px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .coupon-side-box h3 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            color: #2b1d14;
+        }
+
+        .coupon-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .coupon-badge.claimed {
+            background-color: #e6f4ea;
+            color: #1e7e34;
+            border: 1px solid #b7dfc2;
+        }
+
+        .coupon-badge.unclaimed {
+            background-color: #fef3e2;
+            color: #9a5b13;
+            border: 1px solid #f3d5a5;
+        }
+
+        .coupon-badge.loading {
+            background-color: #f1ece4;
+            color: #5c4332;
+            border: 1px solid #dcd2c4;
+        }
+
+        .coupon-detail {
+            margin: 0 0 12px;
+            font-size: 0.9rem;
+            color: #5c4332;
+            line-height: 1.4;
         }
 
         .auth-fields {
@@ -56,7 +121,8 @@
             gap: 8px;
         }
 
-        .auth-actions button {
+        .auth-actions button,
+        .coupon-side-box button {
             padding: 8px 14px;
             border: none;
             border-radius: 8px;
@@ -70,7 +136,8 @@
             background-color: #7a5c43;
         }
 
-        .auth-actions button.outline {
+        .auth-actions button.outline,
+        .coupon-side-box button.outline {
             background-color: transparent;
             color: #2b1d14;
             border: 1px solid #2b1d14;
@@ -78,6 +145,7 @@
 
         .auth-status {
             margin-top: 10px;
+            margin-bottom: 0;
             font-size: 0.9rem;
             color: #5c4332;
         }
@@ -87,14 +155,12 @@
             margin-bottom: 16px;
         }
 
-        /* Responsive grid for menu cards */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 16px;
         }
 
-        /* Individual menu card */
         .menu-card {
             background-color: #ffffff;
             border: 1px solid #e5ddd2;
@@ -104,7 +170,6 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
         }
 
-        /* Make all food menu pictures the exact same size */
         .menu-img {
             width: 150px;
             height: 150px;
@@ -123,67 +188,84 @@
 
 <body>
     <!-- page header -->
-    <h1><img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast</h1>
+    <h1>
+        <img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast
+        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v2.0)</small>
+    </h1>
 
-    <!-- authentication panel -->
-    <section class="auth-box" aria-label="Account Authentication">
-        <div id="auth-form-container">
-            <div class="auth-fields">
-                <input type="email" id="auth-email" placeholder="Email address" autocomplete="email" required>
-                <input type="password" id="auth-password" placeholder="Password (6+ chars)" autocomplete="current-password" required>
+    <!-- top row: authentication + side coupon status after login -->
+    <div class="top-row">
+        <!-- authentication panel -->
+        <section class="auth-box" aria-label="Account Authentication">
+            <div id="auth-form-container">
+                <div class="auth-fields">
+                    <input type="email" id="auth-email" placeholder="Email address" autocomplete="email" required>
+                    <input type="password" id="auth-password" placeholder="Password (6+ chars)" autocomplete="current-password" required>
+                </div>
+                <div class="auth-actions">
+                    <button type="button" id="btn-signin">Sign In</button>
+                    <button type="button" id="btn-signup" class="secondary">Sign Up</button>
+                </div>
             </div>
-            <div class="auth-actions">
-                <button type="button" id="btn-signin">Sign In</button>
-                <button type="button" id="btn-signup" class="secondary">Sign Up</button>
+
+            <div id="user-session-container" class="hidden">
+                <p id="user-greeting" style="margin: 0 0 10px;"></p>
+                <button type="button" id="btn-signout" class="outline">Sign Out</button>
             </div>
-        </div>
 
-        <div id="user-session-container" style="display: none;">
-            <p id="user-greeting" style="margin: 0 0 10px;"></p>
-            <button type="button" id="btn-signout" class="outline">Sign Out</button>
-        </div>
+            <p id="auth-message" class="auth-status">Checking sign-in status...</p>
+        </section>
 
-        <p id="auth-message" class="auth-status">Checking sign-in status...</p>
-    </section>
+        <!-- side coupon check panel (shown after login) -->
+        <aside id="coupon-side-panel" class="coupon-side-box hidden" aria-label="AR Game Coupon Status">
+            <div>
+                <h3>AR Game Coupon Status</h3>
+                <span id="coupon-badge" class="coupon-badge loading">Checking...</span>
+                <p id="coupon-detail" class="coupon-detail">Loading your Ya Kun AR reward status...</p>
+            </div>
+            <div>
+                <button type="button" id="btn-check-coupon" class="outline">Refresh Status</button>
+            </div>
+        </aside>
+    </div>
 
     <!-- food menu -->
-<section id="menu-section">
-    <h2>FOOD MENU</h2>
-    <div class="menu-grid">
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">
-            <h4 class="menu-title">Kaya Butter Toast</h4>
+    <section id="menu-section">
+        <h2>FOOD MENU</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">
+                <h4 class="menu-title">Kaya Butter Toast</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">
+                <h4 class="menu-title">Cheesy Toast</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">
+                <h4 class="menu-title">Soft Boiled Eggs</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">
+                <h4 class="menu-title">Coffee O</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">
+                <h4 class="menu-title">Tea C</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">
+                <h4 class="menu-title">Set A</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">
+                <h4 class="menu-title">Set E</h4>
+            </div>
         </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">
-            <h4 class="menu-title">Cheesy Toast</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">
-            <h4 class="menu-title">Soft Boiled Eggs</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">
-            <h4 class="menu-title">Coffee O</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">
-            <h4 class="menu-title">Tea C</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">
-            <h4 class="menu-title">Set A</h4>
-        </div>
-        <div class="menu-card">
-            <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">
-            <h4 class="menu-title">Set E</h4>
-        </div>
-    </div>
-</section>
+    </section>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
         import {
             getAuth,
             createUserWithEmailAndPassword,
@@ -194,10 +276,11 @@
         import {
             getDatabase,
             ref,
-            update
+            update,
+            get,
+            onValue
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-        // 1. Config (swap with your Unity Firebase project's config if sharing the same DB)
         const firebaseConfig = {
             apiKey: "AIzaSyA7_eDgBVwE8qic3E142JYWnwqiFTHRFVw",
             authDomain: "itd-dda-pw.firebaseapp.com",
@@ -209,9 +292,7 @@
             measurementId: "G-D22ER37DY0"
         };
 
-        // 2. Initialize Firebase services once
         const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
         const auth = getAuth(app);
         const db = getDatabase(app);
 
@@ -225,6 +306,14 @@
         const userGreeting = document.getElementById("user-greeting");
         const authMessage = document.getElementById("auth-message");
 
+        // Side coupon elements
+        const couponSidePanel = document.getElementById("coupon-side-panel");
+        const couponBadge = document.getElementById("coupon-badge");
+        const couponDetail = document.getElementById("coupon-detail");
+        const btnCheckCoupon = document.getElementById("btn-check-coupon");
+
+        let unsubscribeCouponListener = null;
+
         function setLoading(isLoading) {
             btnSignIn.disabled = isLoading;
             btnSignUp.disabled = isLoading;
@@ -233,18 +322,28 @@
 
         function formatAuthError(error) {
             switch (error.code) {
-                case "auth/invalid-email":
-                    return "Please enter a valid email address.";
-                case "auth/weak-password":
-                    return "Password must be at least 6 characters.";
-                case "auth/email-already-in-use":
-                    return "An account with that email already exists. Try signing in instead.";
+                case "auth/invalid-email": return "Please enter a valid email address.";
+                case "auth/weak-password": return "Password must be at least 6 characters.";
+                case "auth/email-already-in-use": return "An account with that email already exists. Try signing in instead.";
                 case "auth/invalid-credential":
                 case "auth/user-not-found":
-                case "auth/wrong-password":
-                    return "Incorrect email or password.";
-                default:
-                    return error.message || "Authentication error occurred.";
+                case "auth/wrong-password": return "Incorrect email or password.";
+                default: return error.message || "Authentication error occurred.";
+            }
+        }
+
+        function renderCouponStatus(data) {
+            const claimed = Boolean(data && data.couponClaimed);
+            const progress = typeof (data && data.progress) === "number" ? data.progress : 0;
+
+            if (claimed) {
+                couponBadge.textContent = "Coupon Claimed ✓";
+                couponBadge.className = "coupon-badge claimed";
+                couponDetail.textContent = "You have claimed your 10% OFF Ya Kun Kaya Toast Set coupon from the AR game.";
+            } else {
+                couponBadge.textContent = "Not Claimed Yet";
+                couponBadge.className = "coupon-badge unclaimed";
+                couponDetail.textContent = `AR Game Progress: ${progress}/5 orders served. Complete all 5 orders in the AR app to claim your coupon.`;
             }
         }
 
@@ -289,28 +388,73 @@
             }
         });
 
-        // 3. Auth state listener + Realtime Database write
+        btnCheckCoupon.addEventListener("click", async () => {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            btnCheckCoupon.disabled = true;
+            couponBadge.textContent = "Checking...";
+            couponBadge.className = "coupon-badge loading";
+
+            try {
+                const snapshot = await get(ref(db, `users/${user.uid}`));
+                renderCouponStatus(snapshot.exists() ? snapshot.val() : null);
+            } catch (err) {
+                couponBadge.textContent = "Error";
+                couponBadge.className = "coupon-badge unclaimed";
+                couponDetail.textContent = `Could not check coupon status: ${err.code || err.message}`;
+            } finally {
+                btnCheckCoupon.disabled = false;
+            }
+        });
+
         onAuthStateChanged(auth, async (user) => {
+            if (unsubscribeCouponListener) {
+                unsubscribeCouponListener();
+                unsubscribeCouponListener = null;
+            }
+
             if (user) {
-                authFormContainer.style.display = "none";
-                userSessionContainer.style.display = "block";
+                // Immediately reveal session container and side coupon box
+                authFormContainer.classList.add("hidden");
+                userSessionContainer.classList.remove("hidden");
+                couponSidePanel.classList.remove("hidden");
+
                 userGreeting.textContent = `Signed in as ${user.email}`;
                 authMessage.textContent = `UID: ${user.uid} — saving to Realtime Database...`;
 
+                couponBadge.textContent = "Checking...";
+                couponBadge.className = "coupon-badge loading";
+                couponDetail.textContent = "Loading your Ya Kun AR reward status...";
+
+                const userNodeRef = ref(db, `users/${user.uid}`);
+
+                unsubscribeCouponListener = onValue(
+                    userNodeRef,
+                    (snapshot) => {
+                        renderCouponStatus(snapshot.exists() ? snapshot.val() : null);
+                    },
+                    (err) => {
+                        couponBadge.textContent = "Error";
+                        couponBadge.className = "coupon-badge unclaimed";
+                        couponDetail.textContent = `Database read blocked: ${err.code || err.message}`;
+                    }
+                );
+
                 try {
-                    await update(ref(db, `users/${user.uid}`), {
+                    await update(userNodeRef, {
                         email: user.email,
                         lastWebLogin: new Date().toISOString()
                     });
                     authMessage.textContent = `UID: ${user.uid} — synced to Realtime Database.`;
-                    console.log("Saved to Realtime Database:", user.uid);
                 } catch (err) {
                     authMessage.textContent = `Database write error: ${err.code || err.message}`;
-                    console.error("Database write failed:", err);
                 }
             } else {
-                authFormContainer.style.display = "block";
-                userSessionContainer.style.display = "none";
+                authFormContainer.classList.remove("hidden");
+                userSessionContainer.classList.add("hidden");
+                couponSidePanel.classList.add("hidden");
+
                 userGreeting.textContent = "";
                 authMessage.textContent = "Sign in or create an account.";
             }
