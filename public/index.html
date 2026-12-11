@@ -40,7 +40,7 @@
         /* Auth panel styling */
         .auth-box {
             background-color: #ffffff;
-            border: 1px solid #e5ddd2;
+            border: 2px solid #2b1d14;
             border-radius: 12px;
             padding: 16px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
@@ -58,7 +58,7 @@
         /* Side Coupon Status panel (visible on the right after login) */
         .coupon-side-box {
             background-color: #ffffff;
-            border: 2px solid #cbbca8;
+            border: 2px solid #2b1d14;
             border-radius: 12px;
             padding: 16px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
@@ -424,7 +424,7 @@
     <!-- page header -->
     <h1>
         <img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast
-        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v3.6)</small>
+        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v3.7)</small>
     </h1>
 
     <!-- top row: 1. Authentication | 2. Added to Cart | 3. Coupon Status -->
@@ -458,11 +458,11 @@
         </aside>
 
         <!-- 3. side coupon check panel (right column, shown after login) -->
-        <aside id="coupon-side-panel" class="coupon-side-box hidden" aria-label="AR Game Coupon Status">
+        <aside id="coupon-side-panel" class="coupon-side-box hidden" aria-label="Game Coupon Status">
             <div>
-                <h3>AR Game Coupon Status</h3>
+                <h3>Game Coupon Status</h3>
                 <span id="coupon-badge" class="coupon-badge loading">Checking...</span>
-                <p id="coupon-detail" class="coupon-detail">Loading your Ya Kun AR reward status...</p>
+                <p id="coupon-detail" class="coupon-detail">Loading your Ya Kun Game reward status...</p>
             </div>
             <div>
                 <button type="button" id="btn-check-coupon" class="outline">Refresh Status</button>
@@ -535,7 +535,7 @@
             <p id="food-modal-desc" class="food-modal-desc"></p>
 
             <div class="order-qty-row">
-                <span class="order-qty-label">Order Qty:</span>
+                <span class="order-qty-label">Order Quantity:</span>
                 <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="changeModalQty(-1)">-</button>
                 <span id="modal-qty-value" class="qty-value">1</span>
                 <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="changeModalQty(1)">+</button>
@@ -744,7 +744,7 @@
             } else {
                 couponBadge.textContent = "Not Claimed Yet";
                 couponBadge.className = "coupon-badge unclaimed";
-                couponDetail.textContent = `AR Game Progress: ${progress}/5 orders served. Complete all 5 orders in the AR app to claim your coupon.`;
+                couponDetail.textContent = `Game Progress: ${progress}/5 orders served. Complete all 5 orders in the AR app to claim your coupon.`;
             }
         }
 
@@ -825,7 +825,7 @@
 
                 couponBadge.textContent = "Checking...";
                 couponBadge.className = "coupon-badge loading";
-                couponDetail.textContent = "Loading your Ya Kun AR reward status...";
+                couponDetail.textContent = "Loading your Ya Kun Game reward status...";
 
                 const userNodeRef = ref(db, `users/${user.uid}`);
 
