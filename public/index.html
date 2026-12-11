@@ -8,7 +8,7 @@
 
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: Times New Roman, sans-serif;
             margin: 24px;
             background-color: #faf7f2;
             color: #2b1d14;
@@ -168,20 +168,120 @@
             padding: 16px;
             text-align: center;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
 
+        .menu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(43, 29, 20, 0.1);
+        }
+
+        /* Clickable 1:1 menu image */
         .menu-img {
             width: 150px;
             height: 150px;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
             border-radius: 8px;
             display: block;
             margin: 0 auto 12px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .menu-img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 4px 12px rgba(43, 29, 20, 0.18);
         }
 
         .menu-title {
             margin: 0;
             font-size: 1rem;
+        }
+
+        /* Popup modal with smooth transition and moderate 1:1 square image */
+        .food-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(27, 17, 11, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .food-modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .food-modal-card {
+            position: relative;
+            background-color: #ffffff;
+            border: 1px solid #e5ddd2;
+            border-radius: 16px;
+            padding: 20px 24px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+            transform: scale(0.85) translateY(12px);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .food-modal-backdrop.open .food-modal-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .food-modal-img {
+            width: 240px;
+            height: 240px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto 14px;
+            box-shadow: 0 6px 18px rgba(43, 29, 20, 0.14);
+        }
+
+        .food-modal-title {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+            color: #2b1d14;
+        }
+
+        .food-modal-desc {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.48;
+            color: #5c4332;
+        }
+
+        .food-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background-color: #f3ece2;
+            color: #2b1d14;
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .food-modal-close:hover {
+            background-color: #e2d5c3;
+            transform: scale(1.06);
         }
     </style>
 </head>
@@ -190,7 +290,7 @@
     <!-- page header -->
     <h1>
         <img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast
-        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v2.0)</small>
+        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v3.2)</small>
     </h1>
 
     <!-- top row: authentication + side coupon status after login -->
@@ -231,38 +331,104 @@
 
     <!-- food menu -->
     <section id="menu-section">
-        <h2>FOOD MENU</h2>
+        <h2>FOOD MENU <small style="font-size: 0.85rem; font-weight: normal; color: #7a5c43;">(Click any photo for details)</small></h2>
         <div class="menu-grid">
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast">
+                <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast"
+                    onclick="openFoodModal(this)"
+                    data-title="Kaya Butter Toast"
+                    data-description="Toasted to crispy perfection, our Kaya Toast is slathered with our signature kaya and two thick slabs of lightly salted butter that melts in your mouth.">
                 <h4 class="menu-title">Kaya Butter Toast</h4>
             </div>
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy Toast">
-                <h4 class="menu-title">Cheesy Toast</h4>
+                <img class="menu-img" src="YaKunPics/toastrect.jpg" alt="Cheesy French Toast"
+                    onclick="openFoodModal(this)"
+                    data-title="Cheesy French Toast"
+                    data-description="Fluffy yet savoury in the inside, our Cheezy French Toast consists of melted cheese and is served with a side of our signature kaya.">
+                <h4 class="menu-title">Cheesy French Toast</h4>
             </div>
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs">
+                <img class="menu-img" src="YaKunPics/egg.jpg" alt="Soft Boiled Eggs"
+                    onclick="openFoodModal(this)"
+                    data-title="Soft Boiled Eggs"
+                    data-description="Two silky soft-boiled eggs traditionally enjoyed with a dash of white pepper and dark soy sauce.">
                 <h4 class="menu-title">Soft Boiled Eggs</h4>
             </div>
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Coffee O">
-                <h4 class="menu-title">Coffee O</h4>
+                <img class="menu-img" src="YaKunPics/coffee.jpg" alt="Kopi O"
+                    onclick="openFoodModal(this)"
+                    data-title="Kopi O"
+                    data-description="Black coffee with added sugar, without any milk.">
+                <h4 class="menu-title">Kopi O</h4>
             </div>
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/tea.jpg" alt="Tea C">
-                <h4 class="menu-title">Tea C</h4>
+                <img class="menu-img" src="YaKunPics/tea.jpg" alt="Teh C"
+                    onclick="openFoodModal(this)"
+                    data-title="Teh C"
+                    data-description="Tea with evaporated milk.">
+                <h4 class="menu-title">Teh C</h4>
             </div>
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A">
+                <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A"
+                    onclick="openFoodModal(this)"
+                    data-title="Set A"
+                    data-description="Classic Ya Kun breakfast set featuring Kaya Butter Toast, paired with two soft-boiled eggs and Kopi O.">
                 <h4 class="menu-title">Set A</h4>
             </div>
             <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E">
+                <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E"
+                    onclick="openFoodModal(this)"
+                    data-title="Set E"
+                    data-description="A hearty meal set combining our Cheesy French Toast, two soft-boiled eggs, and Teh C.">
                 <h4 class="menu-title">Set E</h4>
             </div>
         </div>
     </section>
+
+    <!-- enlarged food preview modal -->
+    <div id="food-modal" class="food-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="food-modal-title" aria-hidden="true" onclick="handleBackdropClick(event)">
+        <div class="food-modal-card">
+            <button type="button" class="food-modal-close" aria-label="Close food preview" onclick="closeFoodModal()">&times;</button>
+            <img id="food-modal-img" class="food-modal-img" src="" alt="">
+            <h3 id="food-modal-title" class="food-modal-title"></h3>
+            <p id="food-modal-desc" class="food-modal-desc"></p>
+        </div>
+    </div>
+
+    <script>
+        function openFoodModal(imgEl) {
+            const modal = document.getElementById("food-modal");
+            const modalImg = document.getElementById("food-modal-img");
+            const modalTitle = document.getElementById("food-modal-title");
+            const modalDesc = document.getElementById("food-modal-desc");
+
+            modalImg.src = imgEl.getAttribute("src");
+            modalImg.alt = imgEl.getAttribute("alt") || "";
+            modalTitle.textContent = imgEl.dataset.title || imgEl.alt || "";
+            modalDesc.textContent = imgEl.dataset.description || "";
+
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeFoodModal() {
+            const modal = document.getElementById("food-modal");
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target.id === "food-modal") {
+                closeFoodModal();
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeFoodModal();
+            }
+        });
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -415,7 +581,6 @@
             }
 
             if (user) {
-                // Immediately reveal session container and side coupon box
                 authFormContainer.classList.add("hidden");
                 userSessionContainer.classList.remove("hidden");
                 couponSidePanel.classList.remove("hidden");
