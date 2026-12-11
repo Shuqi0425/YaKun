@@ -217,15 +217,15 @@
             font-size: 1rem;
         }
 
-        /* Popup modal with smooth transition and moderate 1:1 square image */
+        /* 100% full-page modal with large 1:1 image and slight scroll to cart controls */
         .food-modal-backdrop {
             position: fixed;
             inset: 0;
-            background-color: rgba(27, 17, 11, 0.65);
+            background-color: #ffffff;
             display: flex;
-            align-items: center;
+            align-items: stretch;
             justify-content: center;
-            padding: 20px;
+            padding: 0;
             z-index: 1000;
             opacity: 0;
             visibility: hidden;
@@ -239,45 +239,47 @@
 
         .food-modal-card {
             position: relative;
-            background-color: #ffffff;
-            border: 1px solid #e5ddd2;
-            border-radius: 16px;
-            padding: 20px 24px;
-            max-width: 360px;
-            width: 100%;
+            box-sizing: border-box;
+            background-color: #faf7f2;
+            border: none;
+            border-radius: 0;
+            padding: 28px 32px 64px;
+            width: 100vw;
+            height: 100vh;
+            max-width: 100vw;
+            max-height: 100vh;
+            overflow-y: auto;
             text-align: center;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-            transform: scale(0.85) translateY(12px);
             opacity: 0;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            transition: opacity 0.25s ease;
         }
 
         .food-modal-backdrop.open .food-modal-card {
-            transform: scale(1) translateY(0);
             opacity: 1;
         }
 
         .food-modal-img {
-            width: 240px;
-            height: 240px;
+            width: min(520px, 84vw);
+            height: min(520px, 84vw);
             aspect-ratio: 1 / 1;
             object-fit: cover;
-            border-radius: 12px;
+            border-radius: 16px;
             display: block;
-            margin: 0 auto 14px;
-            box-shadow: 0 6px 18px rgba(43, 29, 20, 0.14);
+            margin: 12px auto 22px;
+            box-shadow: 0 10px 28px rgba(43, 29, 20, 0.18);
         }
 
         .food-modal-title {
-            margin: 0 0 8px;
-            font-size: 1.25rem;
+            margin: 0 0 10px;
+            font-size: 1.85rem;
             color: #2b1d14;
         }
 
         .food-modal-desc {
-            margin: 0 0 14px;
-            font-size: 0.94rem;
-            line-height: 1.48;
+            margin: 0 auto 32px;
+            max-width: 620px;
+            font-size: 1.1rem;
+            line-height: 1.55;
             color: #5c4332;
         }
 
@@ -285,24 +287,24 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 14px;
+            margin-bottom: 16px;
         }
 
         .order-qty-label {
-            font-size: 0.9rem;
+            font-size: 1.05rem;
             font-weight: bold;
             color: #2b1d14;
         }
 
         .qty-btn {
-            width: 32px;
-            height: 32px;
+            width: 38px;
+            height: 38px;
             border: 1px solid #2b1d14;
             border-radius: 8px;
-            background-color: #faf7f2;
+            background-color: #ffffff;
             color: #2b1d14;
-            font-size: 1.05rem;
+            font-size: 1.2rem;
             font-weight: bold;
             cursor: pointer;
             line-height: 1;
@@ -313,26 +315,26 @@
         }
 
         .qty-value {
-            min-width: 28px;
-            font-size: 1rem;
+            min-width: 34px;
+            font-size: 1.15rem;
             font-weight: bold;
             color: #2b1d14;
         }
 
         .modal-cart-actions {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .btn-add-cart {
-            padding: 8px 16px;
+            padding: 12px 24px;
             border: none;
             border-radius: 8px;
             background-color: #2b1d14;
             color: #ffffff;
-            font-size: 0.9rem;
+            font-size: 1rem;
             cursor: pointer;
         }
 
@@ -341,12 +343,12 @@
         }
 
         .btn-remove-cart {
-            padding: 8px 14px;
+            padding: 12px 18px;
             border: 1px solid #9e2a2b;
             border-radius: 8px;
             background-color: #fff5f5;
             color: #9e2a2b;
-            font-size: 0.9rem;
+            font-size: 1rem;
             cursor: pointer;
         }
 
@@ -360,31 +362,31 @@
         }
 
         .modal-cart-feedback {
-            margin: 10px 0 0;
-            min-height: 18px;
-            font-size: 0.85rem;
+            margin: 14px 0 0;
+            min-height: 22px;
+            font-size: 0.95rem;
             color: #1e7e34;
             font-weight: bold;
         }
 
         .food-modal-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 32px;
-            height: 32px;
-            border: none;
+            position: sticky;
+            float: right;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #cbbca8;
             border-radius: 50%;
-            background-color: #f3ece2;
+            background-color: #ffffff;
             color: #2b1d14;
-            font-size: 1.15rem;
+            font-size: 1.4rem;
             line-height: 1;
             cursor: pointer;
             transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
         .food-modal-close:hover {
-            background-color: #e2d5c3;
+            background-color: #efe7dc;
             transform: scale(1.06);
         }
 
@@ -424,7 +426,7 @@
     <!-- page header -->
     <h1>
         <img class="logo" src="YaKunPics/YaKunLogo.jpg" alt="Ya Kun Logo">Ya Kun Kaya Toast
-        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v3.7)</small>
+        <small style="font-size: 0.8rem; color: #7a5c43; font-weight: normal;">(v3.9)</small>
     </h1>
 
     <!-- top row: 1. Authentication | 2. Added to Cart | 3. Coupon Status -->
@@ -475,6 +477,41 @@
         <h2>FOOD MENU <small style="font-size: 0.85rem; font-weight: normal; color: #7a5c43;">(Click any photo for details)</small></h2>
         <div class="menu-grid">
             <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A"
+                    onclick="openFoodModal(this)"
+                    data-title="Set A"
+                    data-description="Classic Ya Kun breakfast set featuring Kaya Butter Toast paired with two soft-boiled eggs and a Kopi O.">
+                <h4 class="menu-title">Set A</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setB.jpeg" alt="Set B"
+                    onclick="openFoodModal(this)"
+                    data-title="Set B"
+                    data-description="Delicious breakfast set with Kaya Butter Toast and Kopi O.">
+                <h4 class="menu-title">Set B</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setC.jpeg" alt="Set C"
+                    onclick="openFoodModal(this)"
+                    data-title="Set C"
+                    data-description="A delightful combination of Cheesy Toast and Teh C.">
+                <h4 class="menu-title">Set C</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setD.jpeg" alt="Set D"
+                    onclick="openFoodModal(this)"
+                    data-title="Set D"
+                    data-description="Hearty meal set combining two soft-boiled eggs and Kopi O.">
+                <h4 class="menu-title">Set D</h4>
+            </div>
+            <div class="menu-card">
+                <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E"
+                    onclick="openFoodModal(this)"
+                    data-title="Set E"
+                    data-description="Hearty meal set combining signature toast, soft-boiled eggs, and Teh C.">
+                <h4 class="menu-title">Set E</h4>
+            </div>
+            <div class="menu-card">
                 <img class="menu-img" src="YaKunPics/toastsqua.jpg" alt="Kaya Butter Toast"
                     onclick="openFoodModal(this)"
                     data-title="Kaya Butter Toast"
@@ -508,25 +545,11 @@
                     data-title="Teh C"
                     data-description="Fragrant brewed tea blended with evaporated milk and sugar for a smooth, creamy finish.">
                 <h4 class="menu-title">Teh C</h4>
-            </div>
-            <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/setA.jpg" alt="Set A"
-                    onclick="openFoodModal(this)"
-                    data-title="Set A"
-                    data-description="Classic Ya Kun breakfast set featuring Kaya Butter Toast paired with two soft-boiled eggs and a hot drink.">
-                <h4 class="menu-title">Set A</h4>
-            </div>
-            <div class="menu-card">
-                <img class="menu-img" src="YaKunPics/setE.jpg" alt="Set E"
-                    onclick="openFoodModal(this)"
-                    data-title="Set E"
-                    data-description="Hearty meal set combining signature toast, soft-boiled eggs, and your choice of traditional hot beverage.">
-                <h4 class="menu-title">Set E</h4>
-            </div>
+            </div>                              
         </div>
     </section>
 
-    <!-- enlarged food preview modal -->
+    <!-- enlarged 100% full-page food preview modal -->
     <div id="food-modal" class="food-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="food-modal-title" aria-hidden="true" onclick="handleBackdropClick(event)">
         <div class="food-modal-card">
             <button type="button" class="food-modal-close" aria-label="Close food preview" onclick="closeFoodModal()">&times;</button>
@@ -595,6 +618,7 @@
 
         function openFoodModal(imgEl) {
             const modal = document.getElementById("food-modal");
+            const modalCard = modal.querySelector(".food-modal-card");
             const modalImg = document.getElementById("food-modal-img");
             const modalTitle = document.getElementById("food-modal-title");
             const modalDesc = document.getElementById("food-modal-desc");
@@ -612,14 +636,17 @@
                 : "";
 
             syncModalButtons();
+            document.body.style.overflow = "hidden";
             modal.classList.add("open");
             modal.setAttribute("aria-hidden", "false");
+            modalCard.scrollTop = 0;
         }
 
         function closeFoodModal() {
             const modal = document.getElementById("food-modal");
             modal.classList.remove("open");
             modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
         }
 
         function changeModalQty(delta) {

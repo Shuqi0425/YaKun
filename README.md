@@ -1,19 +1,19 @@
 We are Group Getting That Bread from IM03 (Sarah Kuah and Sun Shuqi).
 
-Our ASG1 is based on Ya Kun Kaya Toast, a Singapore Heritage Brand. We have gamified the process of collecting coupon for ordering and checking out, thus we have made an Augmented Reality (AR) Mobile Application (ITD) that showcases the 3D version of our menu selections before getting directed to our website. The website (DDA) is an important extension of our application as we have images of our menu selection already done up for customers to click, expand and scan using the app. The website is also where customers are able to add or remove food from cart.
+Our ASG1 is based on Ya Kun Kaya Toast, a Singapore Heritage Brand. We had decided to gamify the process of collecting coupon for ordering and checking out, thus we made an Augmented Reality (AR) Mobile Application (ITD) that showcases the 3D version of our menu selections before getting directed to our website. The website (DDA) is an important extension of our application as we have images of our menu selection already done up for customers to click, expand and scan using the app. The website is also where customers are able to add or remove food from cart.
 
 **DOCUMENTED GAME FLOW:**
 1. App: Sign Up/Sign In page (website link at the top to direct to menu)
 2. Website: Sign In/Sign Up section (Coupon Status section appearing to show "Not Claimed Yet")
 3. App: Start page (Welcome, Order Served, Coupon Status)
-4. App & Website: Scan and Serve Orders 1 to 5 (the served amount will update accordingly)
+4. App & Website: Scan and Serve Orders 1 to 5 (the served amount _/5 will be updated accordingly)
     - use website for the food images by clicking the images and expanding them up
     - use app for scanning
 5. App: Collect Coupon on Website Notice page (just in case: website link mentioned)
 6. **OPTIONAL** App: Press Sign Out button to go back to Sign Up/Sign In page 
 7. Website: Coupon Status section updated to "Coupon Claimed" (press Refresh Status button if not updated)
 8. Website: click the images to expand but this time to order by adding to cart or remove (the plus and minus signs are to change quantity)
-9. **OPTIONAL** Website: can remove the selected quantity or lesser than the selected quantity right then at the expanded image section
+9. **OPTIONAL** Website: can remove the selected quantity right then at the expanded image section
 10. Website: Added to Cart section will update accordingly
 
 **SPECIAL CASES & DETAILS:**
