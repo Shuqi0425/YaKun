@@ -17,11 +17,11 @@ PLATFORMS/HARDWARE REQUIRED TO RUN APPLICATION:
 ORIGINAL RESEARCH DOCUMENT *draft*: https://canva.link/96lhy4huzw47dk3
 
 DISPLAYED CONTENT: Ya Kun breakfast menu
-    - https://app.yakun.com/tea-c.html
-    - https://app.yakun.com/coffee-o.html
-    - https://app.yakun.com/soft-boiled-eggs.html
-    - https://app.yakun.com/cheezy-french-toast-with-kaya.html
-    - https://app.yakun.com/kaya-toast-with-butter.html
+1. https://app.yakun.com/tea-c.html
+2. https://app.yakun.com/coffee-o.html
+3. https://app.yakun.com/soft-boiled-eggs.html
+4. https://app.yakun.com/cheezy-french-toast-with-kaya.html
+5. https://app.yakun.com/kaya-toast-with-butter.html
 
 LIMITATIONS OR BUGS:
 - Originally had security rules that were not secured on Firebase console's Realtime Database which got solved
