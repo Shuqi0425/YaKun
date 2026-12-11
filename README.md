@@ -6,14 +6,14 @@ Our ASG1 is based on Ya Kun Kaya Toast, a Singapore Heritage Brand. We had decid
 1. App: Sign Up/Sign In page (website link at the top to direct to menu)
 2. Website: Sign In/Sign Up section (Coupon Status section appearing to show "Not Claimed Yet")
 3. App: Start page (Welcome, Order Served, Coupon Status)
-4. App & Website: Scan and Serve Orders 1 to 5 (the served amount _/5 will be updated accordingly)
+4. App & Website: Scan and Serve Orders 1 to 5 (the served amount []/5 will be updated accordingly)
     - use website for the food images by clicking the images and expanding them up
     - use app for scanning
 5. App: Collect Coupon on Website Notice page (just in case: website link mentioned)
-6. **OPTIONAL** App: Press Sign Out button to go back to Sign Up/Sign In page 
+6. **(OPTIONAL)** App: Press Sign Out button to go back to Sign Up/Sign In page 
 7. Website: Coupon Status section updated to "Coupon Claimed" (press Refresh Status button if not updated)
 8. Website: click the images to expand but this time to order by adding to cart or remove (the plus and minus signs are to change quantity)
-9. **OPTIONAL** Website: can remove the selected quantity right then at the expanded image section
+9. **(OPTIONAL)** Website: can remove the selected quantity right then at the expanded image section
 10. Website: Added to Cart section will update accordingly
 
 **SPECIAL CASES & DETAILS:**
@@ -43,10 +43,11 @@ Our ASG1 is based on Ya Kun Kaya Toast, a Singapore Heritage Brand. We had decid
 5. https://app.yakun.com/kaya-toast-with-butter.html
 
 **LIMITATIONS OR BUGS:**
-- Originally had security rules that were not secured on Firebase console's Realtime Database which got solved
-- The 3D model assets taken from Unity Asset Store for our ASG1 Checkpoint example were too big and then once we had our own 3D model assets done, the models themselves became too small during AR scanning
-- Did not do up the checkout page
-- Our Kopi O and Teh C 3D model assets got overlapped and glitched, during our AR scanning, as their only difference was the colour of their drinks while the rest remained the same (cup, spoon, plate)
+- Our 3D model assets would not appear as a full set even with the image being expanded in size on website. We had to use PureRef as a last resort when this happens, as shown in our demo/promo video when we do AR scanning of Order 2 (Set E).
+- Our Kopi O and Teh C 3D model assets got overlapped and glitched, during our AR scanning, as their only difference was the colour of their drinks while the rest remained the same (cup, spoon, plate).
+
+Solved:
+- Originally had security rules that were not secured on Firebase console's Realtime Database which got solved.
 
 **3D MODEL ASSETS CREDITS:** Done by Shuqi
 
